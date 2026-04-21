@@ -1,0 +1,22 @@
+kind = "web"
+  previewPath = "/"
+  title = "Smart Farming Dashboard"
+  version = "1.0.0"
+  id = "artifacts/smart-farm"
+  router = "path"
+
+  [[integratedSkills]]
+  name = "react-vite"
+  version = "1.0.0"
+
+  [[services]]
+  name = "web"
+  paths = [ "/" ]
+  localPort = 5000
+
+  [services.development]
+  run = "python3 app.py"
+
+  [services.env]
+  PORT = "5000"
+  

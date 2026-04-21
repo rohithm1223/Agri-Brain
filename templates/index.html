@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Farm Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="brand-icon"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><circle cx="18" cy="6" r="3"/></svg>
+      AgriSmart
+    </div>
+    <div class="nav-links">
+      <a href="#dashboard" class="nav-link active">Dashboard</a>
+      <a href="#history" class="nav-link">History</a>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="container">
+
+    <!-- Section: Dashboard -->
+    <section id="dashboard">
+
+      <!-- Header row -->
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">
+            Farm Dashboard
+            <span class="live-dot-wrapper">
+              <span class="live-dot-ping"></span>
+              <span class="live-dot"></span>
+            </span>
+          </h1>
+          <p class="subtitle">Live conditions. Last updated: <span class="mono" id="last-updated">—</span></p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-outline" id="btn-enter-values">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            Enter Values
+          </button>
+          <button class="btn btn-outline" id="btn-simulate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Simulate Sensor Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Manual entry form (hidden by default) -->
+      <div class="manual-entry-panel" id="manual-entry-panel" style="display:none;">
+        <div class="panel-header">
+          <h3 class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            Manual Sensor Entry
+          </h3>
+          <button class="btn-icon" id="btn-close-panel" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <form id="manual-form" class="manual-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                Temperature (°C)
+              </label>
+              <input type="number" id="input-temp" class="form-input" step="0.1" min="0" max="50" placeholder="e.g. 24.5" required />
+              <span class="form-hint">Range: 0 – 50</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+                Humidity (%)
+              </label>
+              <input type="number" id="input-humidity" class="form-input" step="0.1" min="0" max="100" placeholder="e.g. 65.0" required />
+              <span class="form-hint">Range: 0 – 100</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.5 2.6 1.3-1.1 2-3.3 1.5-4.8"/></svg>
+                Soil Moisture
+              </label>
+              <input type="number" id="input-soil" class="form-input" step="1" min="0" max="1024" placeholder="e.g. 512" required />
+              <span class="form-hint">Range: 0 – 1024</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-apply">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Apply Values
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Alert banner -->
+      <div class="alert-banner" id="alert-banner" style="display:none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <strong>Critical Alert</strong>
+          <p id="alert-text"></p>
+        </div>
+      </div>
+
+      <!-- Sensor cards -->
+      <div class="sensor-grid">
+        <!-- Temperature card -->
+        <div class="sensor-card" id="card-temp">
+          <div class="sensor-header">
+            <div class="sensor-icon-wrap icon-warm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+            </div>
+            <span class="sensor-label">Temperature</span>
+          </div>
+          <div class="sensor-value-row">
+            <span class="sensor-value" id="val-temp">—</span>
+            <span class="sensor-unit">°C</span>
+          </div>
+          <div class="sensor-scale">
+            <span>0°C</span>
+            <span class="scale-mid" id="scale-temp-mid">Warning</span>
+            <span>50°C</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="bar-temp"></div>
+          </div>
+        </div>
+
+        <!-- Humidity card -->
+        <div class="sensor-card" id="card-humidity">
+          <div class="sensor-header">
+            <div class="sensor-icon-wrap icon-cool">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+            </div>
+            <span class="sensor-label">Humidity</span>
+          </div>
+          <div class="sensor-value-row">
+            <span class="sensor-value" id="val-humidity">—</span>
+            <span class="sensor-unit">%</span>
+          </div>
+          <div class="sensor-scale">
+            <span>0%</span>
+            <span class="scale-mid" id="scale-humidity-mid">Optimal</span>
+            <span>100%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="bar-humidity"></div>
+          </div>
+        </div>
+
+        <!-- Soil Moisture card -->
+        <div class="sensor-card" id="card-soil">
+          <div class="sensor-header">
+            <div class="sensor-icon-wrap icon-earth">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.5 2.6 1.3-1.1 2-3.3 1.5-4.8"/></svg>
+            </div>
+            <span class="sensor-label">Soil Moisture</span>
+          </div>
+          <div class="sensor-value-row">
+            <span class="sensor-value" id="val-soil">—</span>
+            <span class="sensor-unit"></span>
+          </div>
+          <div class="sensor-scale">
+            <span>0</span>
+            <span class="scale-mid" id="scale-soil-mid">Warning</span>
+            <span>1024</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="bar-soil"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crop Advisor -->
+      <div class="crop-advisor-section" id="crop-advisor-section">
+        <h2 class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12c0-2.76 1.12-5.26 2.93-7.07"/><path d="M12 6v6l4 2"/></svg>
+          Crop Advisor
+          <span class="section-sub">Ranked by soil, temperature &amp; humidity match</span>
+        </h2>
+
+        <!-- Top pick banner -->
+        <div class="top-crop-banner" id="top-crop-banner">
+          <div class="top-crop-emoji" id="top-crop-emoji">🌱</div>
+          <div class="top-crop-info">
+            <div class="top-crop-label">Best match for current conditions</div>
+            <div class="top-crop-name" id="top-crop-name">—</div>
+            <div class="top-crop-note" id="top-crop-note">—</div>
+          </div>
+          <div class="top-crop-score-wrap">
+            <div class="top-crop-score" id="top-crop-score">—</div>
+            <div class="top-crop-score-label">Suitability</div>
+          </div>
+        </div>
+
+        <!-- All crops ranked -->
+        <div class="crop-list" id="crop-list">
+          <div class="crop-list-loading">Loading crop data…</div>
+        </div>
+      </div>
+
+      <!-- System intelligence -->
+      <div class="intelligence-section">
+        <h2 class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          System Intelligence
+        </h2>
+        <div class="badge-grid">
+          <div class="decision-badge badge-info">
+            <span class="badge-label">Action Recommended</span>
+            <span class="badge-value" id="badge-action">—</span>
+          </div>
+          <div class="decision-badge badge-success">
+            <span class="badge-label">Suggested Crop</span>
+            <span class="badge-value" id="badge-crop">—</span>
+          </div>
+          <div class="decision-badge" id="badge-confidence-wrap">
+            <span class="badge-label">ML Confidence</span>
+            <span class="badge-value" id="badge-confidence">—</span>
+          </div>
+          <div class="decision-badge badge-neutral">
+            <span class="badge-label">Soil / Temp State</span>
+            <span class="badge-value" id="badge-state">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: History -->
+    <section id="history" class="history-section">
+      <h2 class="section-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Reading History
+      </h2>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Temp (°C)</th>
+              <th>Humidity (%)</th>
+              <th>Soil Moisture</th>
+              <th>Crop</th>
+              <th>Recommendation</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="6" class="empty-row">No history yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
